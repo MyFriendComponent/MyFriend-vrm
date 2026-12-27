@@ -42,7 +42,6 @@ MyFriend/
 │   ├── llm/                     # 本地 Qwen3.5-0.8B GGUF（ignored）
 │   ├── needle/                  # Needle 3 反射弧工具定义与本地服务
 │   └── decision/                # 5 个决策层 MLP/岭回归/AR(4) 导出权重
-├── src_dog/                     # 桌面轮足狗 MuJoCo 分支（ignored）
 ├── assets/motion/               # 默认 20Hz / 53 骨 .bin 轨迹库与 manifest
 ├── eval/                        # Needle 3 与决策 MLP 评测脚本及测试集
 └── test/                        # 单元测试（node:test）
@@ -76,4 +75,3 @@ npm run start
 - **外部程序调用说明**：[docs/EXTERNAL_CALLING_GUIDE.md](docs/EXTERNAL_CALLING_GUIDE.md)
 - **VRM 引擎与 Agency 职能**：[src_vrm/README.md](src_vrm/README.md) · [src_vrm/docs/ARCHITECTURE.md](src_vrm/docs/ARCHITECTURE.md) · [src_vrm/docs/plane.md](src_vrm/docs/plane.md)
 - **模型与评测文档**：[models/README.md](models/README.md) · [models/docs/EVAL_PLAN.md](models/docs/EVAL_PLAN.md) · [models/docs/EVAL_REPORT.md](models/docs/EVAL_REPORT.md)
-- **桌面轮足狗文档**：[src_dog/README.md](src_dog/README.md) · [src_dog/docs/NOTES.md](src_dog/docs/NOTES.md)

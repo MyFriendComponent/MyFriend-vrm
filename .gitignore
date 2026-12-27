@@ -1,33 +1,33 @@
+# Nested third-party checkout
 HAST-SEC/
-src_duck/
+
+# Local runtimes and large model weights
 models/llm/
-models/needle/*.cact
-models/needle/*.safetensors
-models/needle/metrics/
-models/needle/r1_smoke16.jsonl
-models/needle/r1f_smoke16.jsonl
 runtime/
 *.gguf
 *.gguf.part
 *.cact
 *.safetensors
+
+# Locally generated training/eval metrics
 models/docs/phase1-metrics.json
 models/docs/phase2-metrics.json
 
-# Python / local train leftovers
+# Python / local env leftovers
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 
-# Node
+# Node / logs / local secrets
 node_modules/
+*.log
+.env
+.env.local
+.env.*.local
 
 # OS
 .DS_Store
-
-# Local duck simulation checkout and GPU MuJoCo env
-test/duck_test/
 
 # Actor runtime chat history (private, excluded from git)
 actors/*/*/chat_history.json
