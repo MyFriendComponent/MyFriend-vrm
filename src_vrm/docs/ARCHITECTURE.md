@@ -1,3 +1,12 @@
+---
+status: active
+scope: repo-design
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+---
+
 # MyFriend 项目详细设计文档
 
 本文档完整阐述 MyFriend 的核心设计思想、0.8B 语言模型双槽位契约、三层身体控制分工、六层工程架构、20Hz 数学求解管线与代码模块映射。
@@ -26,7 +35,7 @@ MyFriend 采用**语义—决策—轨迹—求解彻底解耦**的架构：
 
 ### 2.1 Slot 0：动作意图规划（每条消息必经）
 
-- **代码位置**：[src/semantic/prompts.mjs](../src/semantic/prompts.mjs)、[src/semantic/schemas.mjs](../src/semantic/schemas.mjs)、[src/semantic/llm_client.mjs](../src/semantic/llm_client.mjs)
+- **代码位置**：[src/semantic/prompts.mjs](../semantic/prompts.mjs)、[src/semantic/schemas.mjs](../semantic/schemas.mjs)、[src/semantic/llm_client.mjs](../semantic/llm_client.mjs)
 - **输入构成**：
   1. 系统提示（明确禁止输出任何四元数、角度或轨迹帧）
   2. 部位扩写规则（例如“双手”拆分为 `left` + `right`，“举过头顶”归一化为 `向上举过头部`）
@@ -38,7 +47,7 @@ MyFriend 采用**语义—决策—轨迹—求解彻底解耦**的架构：
   - `operation`：`command` | `release` | `chat` | `unsupported`
   - `base`：`{ switchBase: boolean, intensity: 0..1, rest: boolean }`（是否切底座、强度、是否休息）
   - `intents[]`：最多 4 条，每条含 `part`、`side`、`action`、`height`、`amplitude`、`speed`、`hold`、`delay`
-- **编译映射**：经 [src/semantic/action_registry.mjs](../src/semantic/action_registry.mjs) 的规则映射表编译为标准动作键（如 `left-向上举过头部`、`right-挥手`）。不在白名单中的动作会被网关防火墙过滤。
+- **编译映射**：经 [src/semantic/action_registry.mjs](../semantic/action_registry.mjs) 的规则映射表编译为标准动作键（如 `left-向上举过头部`、`right-挥手`）。不在白名单中的动作会被网关防火墙过滤。
 
 ### 2.2 Slot 1：对话与表情（仅 `chat` 或主动搭话触发）
 
@@ -69,15 +78,15 @@ flowchart LR
 
 | 模型 | 参考权重路径 | 结构与参数规模 | 输入特征 | 输出与后处理 | 对应源码 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 底座原型转移模型 | `models/body/` | 1 层 MLP，**28,080** 参数（`97 → 192 → 48`） | 过去 2 个原型 token 的 one-hot（97 维） | 48 个动作原型概率，乘以接缝角距惩罚和防重复系数后随机抽取下一个 token | [body_transition.mjs](../src/decision/body_transition.mjs) |
-| 自发朝向模型 | `direction.json` | 岭回归，**205** 参数 | 前后 token、当前 yaw 与历史角速度 | 每 `0.25s` 输出目标朝向 `(sin, cos)` 和相对角速度，积分带动 `hips` 慢慢转身 | [heading_model.mjs](../src/decision/heading_model.mjs) |
-| 底座行为策略 | `models/control/base.json` | 1 层 MLP，**1,103** 参数（`18 → 32 → 15`） | 上次状态 one-hot + 是否休息 / 说话 / 活动强度（18 维，**不吃姿态**） | 15 个状态概率：`0=chat 连续底座` / `1..13=13 段待机` / `14=activity` | [base_policy.mjs](../src/decision/base_policy.mjs) |
-| 局部技能与周期选择器 | `policy/`、`expert.json`、`wave.json`、`timing.json` | 小型 MLP，各 **3.9k – 15k** 参数 | 意图编码器输出的 **24 维定长意图向量** + 21 个主干关节当前姿态与角速度（126 维） | 仅在对应动作类内取 `argmax`，选出最顺手的预录片段 ID 和重复周期数 `[1, 2, 3, 4]` | [intent_encoder.mjs](../src/decision/intent_encoder.mjs)、[skill_selector.mjs](../src/decision/skill_selector.mjs) |
-| AR(4) 角速度自回归先验 | — | AR(4)，**905** 参数 | 最近 4 步角速度历史 | 在低置信度时提供平滑角速度先验 | [ar4_prior.mjs](../src/decision/ar4_prior.mjs) |
+| 底座原型转移模型 | `models/body/` | 1 层 MLP，**28,080** 参数（`97 → 192 → 48`） | 过去 2 个原型 token 的 one-hot（97 维） | 48 个动作原型概率，乘以接缝角距惩罚和防重复系数后随机抽取下一个 token | [body_transition.mjs](../decision/body_transition.mjs) |
+| 自发朝向模型 | `direction.json` | 岭回归，**205** 参数 | 前后 token、当前 yaw 与历史角速度 | 每 `0.25s` 输出目标朝向 `(sin, cos)` 和相对角速度，积分带动 `hips` 慢慢转身 | [heading_model.mjs](../decision/heading_model.mjs) |
+| 底座行为策略 | `models/control/base.json` | 1 层 MLP，**1,103** 参数（`18 → 32 → 15`） | 上次状态 one-hot + 是否休息 / 说话 / 活动强度（18 维，**不吃姿态**） | 15 个状态概率：`0=chat 连续底座` / `1..13=13 段待机` / `14=activity` | [base_policy.mjs](../decision/base_policy.mjs) |
+| 局部技能与周期选择器 | `policy/`、`expert.json`、`wave.json`、`timing.json` | 小型 MLP，各 **3.9k – 15k** 参数 | 意图编码器输出的 **24 维定长意图向量** + 21 个主干关节当前姿态与角速度（126 维） | 仅在对应动作类内取 `argmax`，选出最顺手的预录片段 ID 和重复周期数 `[1, 2, 3, 4]` | [intent_encoder.mjs](../decision/intent_encoder.mjs)、[skill_selector.mjs](../decision/skill_selector.mjs) |
+| AR(4) 角速度自回归先验 | — | AR(4)，**905** 参数 | 最近 4 步角速度历史 | 在低置信度时提供平滑角速度先验 | [ar4_prior.mjs](../decision/ar4_prior.mjs) |
 
 ### 3.1.1 意图编码器（方案一：确定性拼装，24 维）
 
-位于 [src/decision/intent_encoder.mjs](../src/decision/intent_encoder.mjs)，负责在零训练条件下将防火墙清洗后的 Slot 0/1 字段确定性编码为 `Float32Array(24)`：
+位于 [src/decision/intent_encoder.mjs](../decision/intent_encoder.mjs)，负责在零训练条件下将防火墙清洗后的 Slot 0/1 字段确定性编码为 `Float32Array(24)`：
 
 | 下标 | 维度 | 字段 | 编码方式 |
 | :--- | :--- | :--- | :--- |
@@ -99,20 +108,20 @@ flowchart LR
 - **接缝与融合**：
   - 底座片段切换瞬间，记录旧姿态相对新起点的切空间残差，使用**三次 Hermite 衰减核**在若干帧内平滑消解跳变。
   - 局部动作轨道使用**五次平滑缓动包络（C2 连续）**并按起止角距自适应淡入/淡出帧数，对掩码内骨骼执行四元数 `slerp` 融合。
-- **对应源码**：[src/assets/trajectory_store.mjs](../src/assets/trajectory_store.mjs)、[src/motion/blending.mjs](../src/motion/blending.mjs)
+- **对应源码**：[src/assets/trajectory_store.mjs](../assets/trajectory_store.mjs)、[src/motion/blending.mjs](../motion/blending.mjs)
 
 ### 3.3 第三层：写入 VRM 的 20Hz 数学/优化管线
 
-对应设计中的 `motion/v9/controller.mjs`，本项目实现于 [src/motion/controller.mjs](../src/motion/controller.mjs)，每 `50ms`（20Hz）严格按顺序执行：
+对应设计中的 `motion/v9/controller.mjs`，本项目实现于 [src/motion/controller.mjs](../motion/controller.mjs)，每 `50ms`（20Hz）严格按顺序执行：
 
 1. **底座采样与残差衰减**：查表采样 53 骨目标姿态并应用三次 Hermite 接缝残差。
 2. **局部轨道融合**：对激活的局部动作按五次缓动包络进行四元数 `slerp` 融合。
 3. **自发朝向叠加**：每 `0.25s`（5 帧）调用岭回归朝向模型与 AR(4) 先验，积分更新 `hips yaw`。
-4. **支撑脚接触检测 + 带约束非线性最小二乘求解**（[fk.mjs](../src/motion/fk.mjs)、[constraints.mjs](../src/motion/constraints.mjs)）：
+4. **支撑脚接触检测 + 带约束非线性最小二乘求解**（[fk.mjs](../motion/fk.mjs)、[constraints.mjs](../motion/constraints.mjs)）：
    - 用 53 骨静息骨长做前向运动学，计算左右脚底世界坐标、离地高度与水平滑移，再据此判定支撑接触与根部高度误差。
    - 阻尼最小二乘优化根位移与核心关节旋转增量（最多 **4 轮求解**）。
    - 若违背硬约束，执行最多 **8 轮恢复回缩**；仍失败则**回退并保留上一帧可行姿态**，绝不将穿帮帧交给渲染层。
-5. **四元数局部切空间临界阻尼平滑**（[smoother.mjs](../src/motion/smoother.mjs)）：
+5. **四元数局部切空间临界阻尼平滑**（[smoother.mjs](../motion/smoother.mjs)）：
    - 在切空间 `log(cur^-1 * target)` 上做解析临界阻尼弹簧步进。
    - 差异化自然频率：躯干/下肢 **`0.85 ~ 1.6 Hz`**（稳重防晃），手臂 **`0.9 ~ 4.5 Hz`**（灵敏无过冲）。
 6. **硬验收与输出**：校验单位四元数、根高度范围与关节生理限位，连同 13 种情绪权重表一并输出给渲染层写入 `@pixiv/three-vrm`。
@@ -123,12 +132,12 @@ flowchart LR
 
 | 层级 | 名称 | 核心职责 | 目录 |
 | :--- | :--- | :--- | :--- |
-| 第 1 层 | **交互与呈现层**（UI / 渲染 / 遥测） | 输入框、对话气泡、快捷按钮、Three.js + `@pixiv/three-vrm` 渲染及 `10Hz / 15s` 滑窗曲线看板。纯粹的“哑终端”，只负责发请求和画结果。 | [src/presentation/](../src/presentation/) |
-| 第 2 层 | **网关与编排层**（本地服务 / 防火墙） | HTTP 接口、LLM 进程生命周期（预热 / 保活 / 空闲释放）、指令排队与抢占中断、动作注册表白名单与数值边界钳位。隔开不稳定 AI 输出与确定性引擎的“保险丝”。 | [src/gateway/](../src/gateway/) |
-| 第 3 层 | **语义与对话层**（0.8B LLM） | 双槽位隔离：Slot 0 将中文转为严格 JSON 意图；Slot 1 仅闲聊时输出回复文本、13 种情绪枚举与挥手开关。完全不碰骨骼数值。 | [src/semantic/](../src/semantic/) |
-| 第 4 层 | **动作决策层**（微型 MLP / 状态机） | “小脑选招”：根据状态、历史动作与 126 维关节特征，输出离散片段 ID、底座状态概率、目标转身朝向与重复周期 `[1..4]`。 | [src/decision/](../src/decision/) |
-| 第 5 层 | **资产与协议层**（`.bin` 轨迹库 / 元数据） | 统一 `20Hz / 53 骨` 协议常量、二进制轨迹、JSON 元数据（起止帧、骨骼掩码、骨架哈希校验、表情通道映射表）。 | [src/assets/](../src/assets/) |
-| 第 6 层 | **姿态混合与求解层**（纯数学 / IK / 滤波） | 五次平滑包络、`slerp` 多轨道混合、三次 Hermite 接缝衰减、支撑脚/骨长/限位约束求解、临界阻尼平滑，输出最终帧交回第 1 层。 | [src/motion/](../src/motion/) |
+| 第 1 层 | **交互与呈现层**（UI / 渲染 / 遥测） | 输入框、对话气泡、快捷按钮、Three.js + `@pixiv/three-vrm` 渲染及 `10Hz / 15s` 滑窗曲线看板。纯粹的“哑终端”，只负责发请求和画结果。 | [src/presentation/](../presentation/) |
+| 第 2 层 | **网关与编排层**（本地服务 / 防火墙） | HTTP 接口、LLM 进程生命周期（预热 / 保活 / 空闲释放）、指令排队与抢占中断、动作注册表白名单与数值边界钳位。隔开不稳定 AI 输出与确定性引擎的“保险丝”。 | [src/gateway/](../gateway/) |
+| 第 3 层 | **语义与对话层**（0.8B LLM） | 双槽位隔离：Slot 0 将中文转为严格 JSON 意图；Slot 1 仅闲聊时输出回复文本、13 种情绪枚举与挥手开关。完全不碰骨骼数值。 | [src/semantic/](../semantic/) |
+| 第 4 层 | **动作决策层**（微型 MLP / 状态机） | “小脑选招”：根据状态、历史动作与 126 维关节特征，输出离散片段 ID、底座状态概率、目标转身朝向与重复周期 `[1..4]`。 | [src/decision/](../decision/) |
+| 第 5 层 | **资产与协议层**（`.bin` 轨迹库 / 元数据） | 统一 `20Hz / 53 骨` 协议常量、二进制轨迹、JSON 元数据（起止帧、骨骼掩码、骨架哈希校验、表情通道映射表）。 | [src/assets/](../assets/) |
+| 第 6 层 | **姿态混合与求解层**（纯数学 / IK / 滤波） | 五次平滑包络、`slerp` 多轨道混合、三次 Hermite 接缝衰减、支撑脚/骨长/限位约束求解、临界阻尼平滑，输出最终帧交回第 1 层。 | [src/motion/](../motion/) |
 
 ---
 

@@ -1,3 +1,12 @@
+---
+status: completed
+scope: eval
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+---
+
 # MyFriend VRM 核心组件评估计划（Needle 3 × 决策层 MLP）
 
 本计划用于系统评估当前 VRM 端两个核心组件的能力边界：
@@ -11,8 +20,8 @@
 
 | 组件 | 现有范围与配置 | 已有指标 / 现状 |
 | :--- | :--- | :--- |
-| **Needle 3** | [models/needle/tools.json](../models/needle/tools.json) 仅 4 个工具：`raise_arm`、`wave`、`release_pose`、`set_lamp`；`triggers` 正则显式拦截否定/指代/多步/条件词（`不要/刚才/然后/如果/再/并/换成/别` 等） | 尚未建立分层复杂口语评测集；当前未看到持久化评测指标（`models/needle/metrics/` 不存在） |
-| **决策层 MLP** | 5 个轻量模型（[models/decision/](../models/decision/)）：`body_transition` (28,080)、`base_policy` (1,103)、`heading` (205)、`skill_selector` (12,066)、`ar4_prior` (905) | [phase2-metrics.json](./phase2-metrics.json)：40 条自建序列（32 train / 8 val）、48 个底座原型、13 段待机、4 个局部动作片段；`body_transition` Val Top-1 `71.0%` / Top-3 `98.3%`，`skill_selector` clip `100%` / cycle `75.0%` |
+| **Needle 3** | [models/needle/tools.json](../needle/tools.json) 仅 4 个工具：`raise_arm`、`wave`、`release_pose`、`set_lamp`；`triggers` 正则显式拦截否定/指代/多步/条件词（`不要/刚才/然后/如果/再/并/换成/别` 等） | 尚未建立分层复杂口语评测集；当前未看到持久化评测指标（`models/needle/metrics/` 不存在） |
+| **决策层 MLP** | 5 个轻量模型（[models/decision/](../decision/)）：`body_transition` (28,080)、`base_policy` (1,103)、`heading` (205)、`skill_selector` (12,066)、`ar4_prior` (905) | [phase2-metrics.json](./phase2-metrics.json)：40 条自建序列（32 train / 8 val）、48 个底座原型、13 段待机、4 个局部动作片段；`body_transition` Val Top-1 `71.0%` / Top-3 `98.3%`，`skill_selector` clip `100%` / cycle `75.0%` |
 
 ---
 

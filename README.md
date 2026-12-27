@@ -2,6 +2,8 @@
 
 **一个大脑 + 一套协议 + 多种身体 + 演员外包公司（Agency）**
 
+> 跨仓生态总览、总体架构、唯一协议契约（SSOT）与全局路线图索引见 **[MyFriend-docs](https://github.com/MyFriendComponent/MyFriend-docs/blob/main/README.md)**。本仓库聚焦 **VRM 手办引擎本体与 Agency 调度宿主**。
+
 MyFriend 是一套面向本地低算力环境的解耦式交互角色与多形态身体控制项目。当前已从单角色演示升级为 **“演员外包公司”调度平台**：任何角色只需按标准合同（`actors/<actor_id>/<version>/`）打包自包含资产（身份、头像、灵魂、记忆、VRM、`.bin`、MLP、IK），即可接入多资源池与轻量剧场工作。
 
 > 全局整体设计见 **[docs/OVERALL_DESIGN.md](docs/OVERALL_DESIGN.md)**，演员公司演进计划见 **[docs/AGENCY_PLAN.md](docs/AGENCY_PLAN.md)**。
@@ -69,9 +71,10 @@ npm run start
 
 ## 文档导航
 
-- **全局架构与协议设计**：[docs/OVERALL_DESIGN.md](docs/OVERALL_DESIGN.md)
-- **演员外包公司演进计划**：[docs/AGENCY_PLAN.md](docs/AGENCY_PLAN.md)
+- **生态总入口与唯一协议（`MyFriend-docs` SSOT）**：[MyFriend-docs](https://github.com/MyFriendComponent/MyFriend-docs/blob/main/README.md) · [跨仓总架构](https://github.com/MyFriendComponent/MyFriend-docs/blob/main/01-architecture/overall-design.md) · [剧场协议](https://github.com/MyFriendComponent/MyFriend-docs/blob/main/02-protocols/theater-myfriend-protocol.md) · [跨仓路线图总索引](https://github.com/MyFriendComponent/MyFriend-docs/blob/main/03-roadmap/current-plan.md)
+- **全局架构跳转 stub**：[docs/OVERALL_DESIGN.md](docs/OVERALL_DESIGN.md)
+- **本仓演进与迭代计划**：[docs/plane.md](docs/plane.md)（主迭代计划） · [docs/AGENCY_PLAN.md](docs/AGENCY_PLAN.md)
 - **演员包编写说明**：[docs/ACTORS_GUIDE.md](docs/ACTORS_GUIDE.md)
-- **外部程序调用说明**：[docs/EXTERNAL_CALLING_GUIDE.md](docs/EXTERNAL_CALLING_GUIDE.md)
+- **外部程序调用速查**：[docs/EXTERNAL_CALLING_GUIDE.md](docs/EXTERNAL_CALLING_GUIDE.md)
 - **VRM 引擎与 Agency 职能**：[src_vrm/README.md](src_vrm/README.md) · [src_vrm/docs/ARCHITECTURE.md](src_vrm/docs/ARCHITECTURE.md) · [src_vrm/docs/plane.md](src_vrm/docs/plane.md)
 - **模型与评测文档**：[models/README.md](models/README.md) · [models/docs/EVAL_PLAN.md](models/docs/EVAL_PLAN.md) · [models/docs/EVAL_REPORT.md](models/docs/EVAL_REPORT.md)

@@ -1,3 +1,14 @@
+---
+status: active
+scope: repo-plan
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+note: Phase 0-4 主体已落地；未完的 Phase 4 UI 精修与 Phase 5 IK 泛化已衔接至 docs/plane.md
+index: https://github.com/MyFriendComponent/MyFriend-docs/blob/main/03-roadmap/current-plan.md
+---
+
 # MyFriend “演员外包公司”整体演进计划书（AGENCY_PLAN）
 
 > 核心定位：**平台只负责“接单、调度、资源池对接与轻量展示”，不包办演员的私有资产生产。**  

@@ -1,10 +1,19 @@
+---
+status: reference
+scope: eval
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+---
+
 # MyFriend 核心组件评估报告（Needle 3 × 决策层 MLP × 20Hz 运动管线）
 
 执行日期：2026-12-24  
 对应计划：[EVAL_PLAN.md](./EVAL_PLAN.md)  
 原始数据：
 - Needle 3：[eval-needle-report.json](./eval-needle-report.json)
-- 运动管线物理指标：[eval-motion-report.json](./eval-motion-report.json)
+- 运动管线物理指标：[eval-motion-report.json](../../src_vrm/docs/eval-motion-report.json)
 - 决策层 MLP Scaling 与消融：[eval-mlp-report.json](./eval-mlp-report.json)
 
 ---

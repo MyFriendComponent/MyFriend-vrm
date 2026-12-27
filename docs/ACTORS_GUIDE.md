@@ -1,3 +1,13 @@
+---
+status: active
+scope: repo-guide
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+cross_repo_spec: https://github.com/MyFriendComponent/MyFriend-docs/blob/main/02-protocols/actor-package-spec.md
+---
+
 # `actors/` 演员包编写说明
 
 MyFriend 采用**自包含演员包**结构：每个演员的每个版本独立存放在 `actors/<actor_id>/<version>/`，平台主程序只负责读取、Preflight 校验、调度与展示。

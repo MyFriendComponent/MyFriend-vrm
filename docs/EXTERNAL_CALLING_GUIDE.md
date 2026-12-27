@@ -1,4 +1,16 @@
-# 外部程序调用说明
+---
+status: active
+scope: repo-guide
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+ssot: https://github.com/MyFriendComponent/MyFriend-docs/blob/main/02-protocols/theater-myfriend-protocol.md
+---
+
+# 外部程序调用说明（网关 curl 与部署速查）
+
+> **协议 SSOT 提示**：剧场 ↔ `MyFriend-vrm` 通用跨仓协议契约（状态所有权、5 类消息、局部热更新规则、`external_worker` 契约与实现状态表）统一以 **[MyFriend-docs/02-protocols/theater-myfriend-protocol.md](https://github.com/MyFriendComponent/MyFriend-docs/blob/main/02-protocols/theater-myfriend-protocol.md)** 为准；本文档保留 `MyFriend-vrm` 网关的 `curl` 调用示例与操作速查。
 
 本文档说明外部程序如何调用 `MyFriend` 网关（默认 `http://127.0.0.1:8769`），涵盖 **演员/资源发现**、**独立 Worker 进程移交**、**剧场多步闭环（`sparse_frames`）** 以及 **对话与 TTS 接口**。
 

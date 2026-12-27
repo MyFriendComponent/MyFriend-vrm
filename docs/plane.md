@@ -1,3 +1,13 @@
+---
+status: active
+scope: repo-plan
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+index: https://github.com/MyFriendComponent/MyFriend-docs/blob/main/03-roadmap/current-plan.md
+---
+
 # MyFriend 后续迭代计划（plane）
 
 本计划梳理当前仓库在完成「演员外包公司」主体框架后，接下来五个重点迭代方向的目标、具体任务与验收标准。

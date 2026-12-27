@@ -1,3 +1,14 @@
+---
+status: active
+scope: repo-plan
+owner: MyFriend-vrm
+last_verified: 2026-12-27
+repo_baseline:
+  myfriend-vrm: 1be4a7f
+note: 阶段一（嘴型与 TTS）、阶段二（丰富表情）已完成；阶段三（复杂动作）与 docs/plane.md 第 1 项重合
+index: https://github.com/MyFriendComponent/MyFriend-docs/blob/main/03-roadmap/current-plan.md
+---
+
 # VRM 表现力与动作演进计划（plane）
 
 本文档整合 **Edge TTS 语音链路** 与 **嘴型 → 丰富表情 → 复杂动作** 三阶段演进路线。整体遵循 **“先低成本快速见效，再逐层叠加投入”** 的原则，确保每一步都与现有 `src_vrm` 解耦架构兼容，显存优先留给 `Qwen3.5-0.8B`（反射弧）与 `Qwen3.5-4B on SGLang`（慢思考）。
